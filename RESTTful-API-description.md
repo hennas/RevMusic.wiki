@@ -91,7 +91,7 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 
 ---
 
-:pencil2: *Write here your description*
+:pencil2: RevMusic API offers different functionalities related to music reviews. The API provides access to countless of human written reviews for a great variety of artists, albums and tracks from multiple different genres. These reviews can be queried and grouped based on the genre, artist, album, and track. Anyone can query and view these reviews, but only registered users can write them. Reviews can also be queried by the user, which makes it possible to follow the reviews written by certain, perhaps more renowned users.
 
 ## Main concepts and relations
 ---
@@ -139,7 +139,7 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 
 
-:pencil2: *Write here your text and draw the diagram*
+:pencil2: Sending reviews, browsing available genres/artists/albums/tracks and viewing reviews associated with the selected items
 
 
 
