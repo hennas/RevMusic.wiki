@@ -91,7 +91,11 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 
 ---
 
-:pencil2: RevMusic API offers different functionalities related to music reviews. The API provides access to countless of human written reviews for a great variety of artists, albums and tracks from multiple different genres. These reviews can be queried and grouped based on the genre, artist, album, and track. Anyone can query and view these reviews, but only registered users can write them. Reviews can also be queried by the user, which makes it possible to follow the reviews written by certain, perhaps more renowned users.
+:pencil2: RevMusic API is the missing piece in the puzzle of the currently available music related APIs, which mainly focus on offering, among other things, the search for artists, albums, tracks, charts or lyrics, the creation of playlists, or the recognition of songs. RevMusic adds a new dimension to this supply of functionalities by providing an access to a myriad of human written reviews for a great variety of artists, albums and tracks from multiple different genres. Anyone can use the API to query and view these reviews, but only registered users can submit them. Each written review is also accompanied with a star rating from 1 to 5.
+
+The API makes it possible to search for reviews related to a music genre, artist, album or track. The number of returned reviews can be controlled by querying only for a given number of the most recent reviews, or determining a time frame during which the returned reviews must have been submitted. API also provides a way to get a summary of the reviews for a given artist, album or track. The summary comprises the average of the ratings, the total number of the written reviews, and the total number of reviews submitted during the past three months, i.e., a measure of the review activity. Reviews can also be queried by the user, which makes it possible to follow the reviews written by certain, perhaps more renowned users. API can also be used by the registered users to submit, delete or modify their reviews. (Same user cannot review the same item twice.)
+
+The API updates its selection of artists, albums and tracks for reviewing by utilizing music metadata API (Discogs; search by release year or genre?), which ensures the wide variety of items from multiple different music genres. The functionalities provided by the API are perfect for any music store, streaming or music listing applications, as the API makes it easy to attach real reviews along side the items, and consequently, eliminates the need of the applications to have their own systems for collecting user reviews.
 
 ## Main concepts and relations
 ---
@@ -184,6 +188,8 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews releted to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
 
+NOTE: Application where user can define the genres that they are interested in, and then get to see the reviews for new artists inside the specified genres in order to find new bands for listening.
+
 ## Related work
 ---
 <details>
@@ -223,9 +229,9 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 
 
-:pencil2: The [Trustpilot Product Reveiw API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. It allows its users to get product reviews, comments and conversations, as well as, to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Comment related API calls require the comment ID in the URL. Responses returned by the API use the JSON format.
+:pencil2: The [Trustpilot Product Review API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. It allows its users to get product reviews, comments and conversations, as well as to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Comment related API calls require the comment ID in the URL. Responses returned by the API use the JSON format.
 
-Since the API returns normal JSON responses, it can't be classified as hypermedia driven. CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URL identified resource representations which can be quite complex. Thus, we classifie the Trustpilot API as pure REST.
+Since the API returns normal JSON responses, it can't be classified as hypermedia driven. CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URL identified resource representations which can be quite complex. Thus, we classify the Trustpilot API as pure REST.
  
 While we can't state for certain which companies use the API, we can hazard a guess that companies with reviews on Trustpilot use it. So, an example of a clients using the API are the electronics store [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi) and the stock trading App [Robinhood](https://www.trustpilot.com/review/robinhood.com)
 
