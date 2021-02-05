@@ -180,9 +180,9 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 
 
-:pencil2: *Write here your text*
+:pencil2: The RevMusic API could be used by human clients to easily add a review system to, e.g., an online music store or a fan site. To display reviews on any site, the client only needs to request the relevant reviews and handle the visualization of data returned by the API. This allows sites to make their review system look distinctly different from others, even in cases where the same API is used. Additionally, by using the RevMusic API, adding new reviews to the site for users is as simple as selecting the wanted track or album, typing the review, selecting a score, and pressing send. The site can then pass the reviews contents to the API.
 
-
+Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews releted to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
 
 ## Related work
 ---
