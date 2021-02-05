@@ -223,15 +223,17 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 
 
-:pencil2: *Write here your text*
+:pencil2: The [Trustpilot Product Reveiw API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. The API allows its users to get product reviews, comments and conversations, as well as, to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Responses returned by the API use the JSON format.
 
+The API is classified as REST since...
+While we can't state for certain which companies use the API, we can guess that companies with reviews on Trustpilot use it. Thus, an example of a client using the API is [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi)
 
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
+||||  
 |||| 
-|||| 
-|||| 
-|||| 
+|API uses|Tommi Järvenpää|1 hour| 
+|Related Work|Tommi Järvenpää|2 hours|
 |||| 
