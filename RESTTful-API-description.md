@@ -223,11 +223,18 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 
 
-:pencil2: The [Trustpilot Product Reveiw API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. The API allows its users to get product reviews, comments and conversations, as well as, to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Responses returned by the API use the JSON format.
+:pencil2: The [Trustpilot Product Reveiw API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. It allows its users to get product reviews, comments and conversations, as well as, to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Comment related API calls require the comment ID in the URL. Responses returned by the API use the JSON format.
 
-The API is classified as REST since...
-While we can't state for certain which companies use the API, we can guess that companies with reviews on Trustpilot use it. Thus, an example of a client using the API is [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi)
+Since the API returns normal JSON responses, it can't be classified as hypermedia driven. CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URL identified resource representations which can be quite complex. Thus, we classifie the Trustpilot API as pure REST.
+ 
+While we can't state for certain which companies use the API, we can hazard a guess that companies with reviews on Trustpilot use it. So, an example of a clients using the API are the electronics store [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi) and the stock trading App [Robinhood](https://www.trustpilot.com/review/robinhood.com)
 
+### Small overview of Trustpilot Review API calls
+|**Method**|**Short URL**|**Parameters**|**Description**|
+|:--------:|:-----------:|:------------:|:-------------:|
+|GET|/product-reviews/business-units/<br/>{businessUnitId}/reviews|Business ID<br/>sku(Optional)<br/>Locale(Optional)<br/>Product URL(Optional)<br/>Starts (Optional)<br/>...|Returns reviews according to the given specifications.<br/>While sku and Product URL are listed as optional, one of them must be provided|
+|GET|/conversations/{conversationId}/<br/>comments/{commentId}|Conversation ID<br/>Comment ID|Returns a sigle comment based on the given IDs|
+|POST|/conversations/{conversationId}/comments|Conversation ID|Creates a new comment for the specified conversation.<br/>The comment's contents is provided in JSON format|
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
@@ -235,5 +242,5 @@ While we can't state for certain which companies use the API, we can guess that 
 ||||  
 |||| 
 |API uses|Tommi Järvenpää|1 hour| 
-|Related Work|Tommi Järvenpää|2 hours|
+|Related Work|Tommi Järvenpää|3 hours|
 |||| 
