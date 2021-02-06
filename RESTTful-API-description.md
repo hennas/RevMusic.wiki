@@ -231,7 +231,7 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 :pencil2: The [Trustpilot Product Review API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. It allows its users to get product reviews, comments and conversations, as well as to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Comment related API calls require the comment ID in the URL. Responses returned by the API use the JSON format.
 
-Since the API returns normal JSON responses, it can't be classified as hypermedia driven. CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URL identified resource representations which can be quite complex. Thus, we classify the Trustpilot API as pure REST.
+CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Some of the API call responses also include hypermedia. Thus, we classify the Trustpilot API as REST which utilizes hypermedia..
  
 While we can't state for certain which companies use the API, we can hazard a guess that companies with reviews on Trustpilot use it. So, an example of a clients using the API are the electronics store [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi) and the stock trading App [Robinhood](https://www.trustpilot.com/review/robinhood.com)
 
