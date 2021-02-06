@@ -262,8 +262,5 @@ A simple example of a client using the Goodreads API is an online bookstore. Rev
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||||  
-|||| 
-|API uses|Tommi Järvenpää|1.5 hour| 
-|Related Work|Tommi Järvenpää|3.5 hours|
-|||| 
+|Overview + main concepts section|Henna Kokkonen|7h|  
+|API uses + related work|Tommi Järvenpää|5.5h| 
