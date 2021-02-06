@@ -184,11 +184,13 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 
 
-:pencil2: The RevMusic API could be used by human clients to easily add a review system to, e.g., an online music store or a fan site. To display reviews on any site, the client only needs to request the relevant reviews and handle the visualization of data returned by the API. This allows sites to make their review system look distinctly different from others, even in cases where the same API is used. Additionally, by using the RevMusic API, adding new reviews to the site for users is as simple as selecting the wanted track or album, typing the review, selecting a score, and pressing send. The site can then pass the reviews contents to the API.
+:pencil2: The RevMusic API could be used by clients to easily add a review system to, e.g., an online music store or a fan site. To display reviews on any site, the client only needs to request the relevant reviews and handle the visualization of data returned by the API. This allows sites to make their review system look distinctly different from others, even in cases where the same API is used. Additionally, by using the RevMusic API, adding new reviews to the site for users is as simple as selecting the wanted track or album, typing the review, selecting a score, and pressing send. The site can then pass the reviews contents to the API.
 
-Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews releted to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
+Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews related to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
 
-NOTE: Application where user can define the genres that they are interested in, and then get to see the reviews for the artists inside the specified genres in order to discover new artists.
+Application where user can define the genres that they are interested in, and then get to see the reviews for the artists inside the specified genres in order to discover new artists.
+
+Or finally, an application that allows users to create a list of, e.g., tracks they are interested in, and that would then show new reviews in real-time, so users can see (stalk) what others think about their favorite music.
 
 ## Related work
 ---
@@ -231,16 +233,17 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 :pencil2: The [Trustpilot Product Review API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. It allows its users to get product reviews, comments and conversations, as well as to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Comment related API calls require the comment ID in the URL. Responses returned by the API use the JSON format.
 
-CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Some of the API call responses also include hypermedia. Thus, we classify the Trustpilot API as REST which utilizes hypermedia.
+CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Some of the API call responses also include hypermedia. Thus, we classify the Trustpilot API as REST which utilizes hypermedia in some parts.
  
 While we can't state for certain which companies use the API, we can hazard a guess that companies with reviews on Trustpilot use it. So, an example of a clients using the API are the electronics store [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi) and the stock trading App [Robinhood](https://www.trustpilot.com/review/robinhood.com)
 
 ### Small overview of Trustpilot Review API calls
-|**Method**|**Short URL**|**Parameters**|**Description**|
+|**Method**|**Short URI**|**Parameters**|**Description**|
 |:--------:|:-----------:|:------------:|:-------------:|
 |GET|/product-reviews/business-units/<br/>{businessUnitId}/reviews|Business ID<br/>sku(Optional)<br/>Locale(Optional)<br/>Product URL(Optional)<br/>Starts (Optional)<br/>...|Returns reviews according to the given specifications.<br/>While sku and Product URL are listed as optional, one of them must be provided|
 |GET|/conversations/{conversationId}/<br/>comments/{commentId}|Conversation ID<br/>Comment ID|Returns a sigle comment based on the given IDs|
 |POST|/conversations/{conversationId}/comments|Conversation ID|Creates a new comment for the specified conversation.<br/>The comment's contents is provided in JSON format|
+|GET|product-reviews/business-units/{businessUnitId}|Business ID|Returns a summary of reviews. Contains hypermedia content|
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
