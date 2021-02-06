@@ -198,7 +198,7 @@ Another use case for the API is harvesting consumer opinions on music. Record la
 
 The third example application using the RevMusic API, is an application which allows users to define genres they are interested in. The application then shows a live feed of new reviews submitted to albums from that genre, allowing users to discover new artists. Alternatively, it can also be used to see (stalk) what others think about the users favorite music.
 
-Or finally, a spam bot which uses the API to create new positive or negative reviews or add tags to existing ones in an attempt to sway the public opinion. Whit a large number of bots this could actually have an effect.
+Or finally, a spam bot which uses the API to create new positive or negative reviews or add tags to existing ones in an attempt to sway the public opinion. With a large number of bots this could actually have an effect.
 
 ## Related work
 ---
