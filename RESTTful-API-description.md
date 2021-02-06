@@ -143,7 +143,7 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 
 
-:pencil2: Sending reviews, browsing available genres/artists/albums/tracks and viewing reviews associated with the selected items
+:pencil2: Concepts: user, review, artist, album, track, genre is a property... User has a nickname, email and password, and a right to submit reviews, as well as modify and delete its own reviews. Review has a written part, star rating, submission date, info of the user who wrote it, and target (artist, album or track). Artist has a name and musical production. Album has an artist, name and publication date. Track has an artist, possibly an album and name. 
 
 
 
@@ -188,7 +188,7 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews releted to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
 
-NOTE: Application where user can define the genres that they are interested in, and then get to see the reviews for new artists inside the specified genres in order to find new bands for listening.
+NOTE: Application where user can define the genres that they are interested in, and then get to see the reviews for the artists inside the specified genres in order to discover new artists.
 
 ## Related work
 ---
