@@ -145,7 +145,13 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 
 
-:pencil2: Concepts: user, review, artist, album, track, genre is a property... User has a nickname, email and password, and a right to submit reviews, as well as modify and delete its own reviews. Review has a written part, star rating, submission date, info of the user who wrote it, and target (artist, album or track). Artist has a name and musical production. Album has an artist, name and publication date. Track has an artist, possibly an album and name. 
+:pencil2: A user has basic information, including username, email and password. User has a right to use the API to submit reviews on albums, modify and delete its own reviews, create a tag on reviews to mark them as useful, delete its own tag, create a new album for reviewing, and modify existing information on albums to correct inaccurate parts. Same user cannot review the same album twice. A user also can also list all the reviews it has written, as well as list all the reviews it has tagged.
+
+A tag is created by an user, and it always targets some review. The same user cannot create several tags to the same review.
+
+A review has a written part, star rating between 1 and 5 (for the album), submission date, info of the user who wrote it, and the number of how many users have found it useful. Review always has a target album for which it has been written.
+
+Album has an artist/artists, name, publication date, genre, duration, and the number of how many reviews it has been given. 
 
 ![Concept Diagram](https://raw.githubusercontent.com/hennas/RevMusic/master/uploads/concepts.jpg)
 
