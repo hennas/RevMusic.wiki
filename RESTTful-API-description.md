@@ -190,7 +190,7 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews related to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
 
-Application where user can define the genres that they are interested in, and then get to see the reviews for the artists inside the specified genres in order to discover new artists.
+Third example is an application which allows users to define genres they are interested in. The application then shows a live feed of new reviews submitted to albums from that genre, allowing users to discover new artists.
 
 Or finally, an application that allows users to create a list of, e.g., albums they are interested in, and that would then show new reviews in real-time, so users can see (stalk) what others think about their favorite music.
 
@@ -247,11 +247,11 @@ An example client using the API would be, e.g., a store. The client uses the API
 |POST|/conversations/{conversationId}/comments|Conversation ID|Creates a new comment for the specified conversation.<br/>The comment's contents is provided in JSON format|
 |GET|product-reviews/business-units/{businessUnitId}|Business ID|Returns a summary of reviews. Contains hypermedia content|
 
-Another example of a similar API is the [Goodreads](https://www.goodreads.com/api/index) API. It also allows its users, among other things, to fetch reviews, this time for books, and comment on reviews. Additionally, it adds a social dimention to clients' applications by providing users with reviews, comments, and book details posted by their friends. Book reviews can be queried based on the books Goodreads ID, ISBN, and title. All three query methods have a different API call. By using the API, users can also, e.g., follow authors, add books to their virtual bookshelves, and modify a list of books they own.
+Another example of a similar API is the [Goodreads](https://www.goodreads.com/api/index) API. It also allows its users, among other things, to fetch reviews and comment on reviews. Additionally, it adds a social dimention to clients' applications by providing users with reviews, comments, and book details posted by their friends. Book reviews can be queried based on the books Goodreads ID, ISBN, and title. All three query methods have a different API call. By using the API users can also, e.g., follow authors, add books to their virtual bookshelves, and modify a list of books they own.
 
 The Goodreads API responds with the JSON format with hypermedia mixed in, thus we classify it as REST utilizing hypermedia with the same reasoning as for the Trustpilot API.
 
-A simple example of a client using the Goodreads API, is an online bookstore. Reviews can be added to books being sold, by querying the API with the book's ISBN. The response can then be used to visaulize the reviews on the book's page. Also, when a user visits a book's page, the users friend list can be obtained thorugh the API, and using the response's data, the user can be shown a list of his/her friends who also own the same book. 
+A simple example of a client using the Goodreads API is an online bookstore. Reviews can be added to books being sold by querying the API with the book's ISBN. The response can then be used to visualize the reviews on the book's page. In addition, when a user visits a book's page, the user's friend list can be obtained through the API, and using the response's data, the user can be shown a list of his/her friends who also own the same book. 
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
