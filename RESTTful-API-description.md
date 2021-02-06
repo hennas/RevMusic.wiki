@@ -147,7 +147,7 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 :pencil2: Concepts: user, review, artist, album, track, genre is a property... User has a nickname, email and password, and a right to submit reviews, as well as modify and delete its own reviews. Review has a written part, star rating, submission date, info of the user who wrote it, and target (artist, album or track). Artist has a name and musical production. Album has an artist, name and publication date. Track has an artist, possibly an album and name. 
 
-![Concept Diagram](https://raw.githubusercontent.com/hennas/RevMusic/master/uploads/concepts.png)
+![Concept Diagram](https://raw.githubusercontent.com/hennas/RevMusic/master/uploads/concepts.jpg)
 
 ## API uses
 ---
