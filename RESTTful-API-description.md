@@ -91,13 +91,11 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 
 ---
 
-:pencil2: RevMusic API is the missing piece in the puzzle of the currently available music related APIs, which mainly focus on offering, among other things, the search for music metadata, charts or lyrics, the creation of playlists, or the recognition of songs. RevMusic adds a new dimension to this supply of functionalities by providing an access to a myriad of human written reviews and ratings for a great variety of albums from multiple different artists and genres. Anyone can use the API to query these reviews, but only registered users can submit them.
+:pencil2: RevMusic API is the missing piece in the puzzle of the currently available music related APIs, which mainly focus on offering, among other things, the search for artists, albums, tracks, charts or lyrics, the creation of playlists, or the recognition of songs. RevMusic adds a new dimension to this supply of functionalities by providing an access to a myriad of human written reviews for a great variety of artists, albums and tracks from multiple different genres. Anyone can use the API to query and view these reviews, but only registered users can submit them. Each written review is also accompanied with a star rating from 1 to 5.
 
-The API makes it possible to search for album reviews based on genre, artist or album name. The number of returned reviews can be controlled by querying only for a given number of the most recent reviews, or determining a time frame during which the returned reviews must have been submitted. API also provides a way to get a summary of the reviews for a given album. The summary comprises the average of the ratings, the total number of the written reviews, and the total number of reviews submitted during the past three months, i.e., a measure of the review activity. Reviews can also be queried based on a username, which makes it possible to follow the album reviews written by certain, perhaps more renowned users. 
+The API makes it possible to search for reviews related to a music genre, artist, album or track. The number of returned reviews can be controlled by querying only for a given number of the most recent reviews, or determining a time frame during which the returned reviews must have been submitted. API also provides a way to get a summary of the reviews for a given artist, album or track. The summary comprises the average of the ratings, the total number of the written reviews, and the total number of reviews submitted during the past three months, i.e., a measure of the review activity. Reviews can also be queried by the user, which makes it possible to follow the reviews written by certain, perhaps more renowned users. API can also be used by the registered users to submit, delete or modify their reviews. (Same user cannot review the same item twice.)
 
-Registered users get an access to a wider variety of API functionalities. Besides submitting reviews, they can also modify and delete their own reviews through the API. In addition, they can add comments to album reviews, as well as modify and delete their own comments. Users can also add information about new albums for reviewing and rectify album information. This ensures that the API can provide a wide selection of album reviews from multiple different music genres.
-
-The functionalities provided by the API are perfect for any music store, streaming or music listing applications, as the API makes it easy to attach real reviews alongside the albums, and consequently, eliminates the need of the applications to have their own systems for collecting user reviews.
+The API updates its selection of artists, albums and tracks for reviewing by utilizing music metadata API (Discogs; search by release year or genre?), which ensures the wide variety of items from multiple different music genres. The functionalities provided by the API are perfect for any music store, streaming or music listing applications, as the API makes it easy to attach real reviews along side the items, and consequently, eliminates the need of the applications to have their own systems for collecting user reviews.
 
 ## Main concepts and relations
 ---
@@ -145,7 +143,7 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 
 
-:pencil2: Concepts: user, review, artist, album, track, genre is a property... User has a nickname, email and password, and a right to submit reviews, as well as modify and delete its own reviews. Review has a written part, star rating, submission date, info of the user who wrote it, and target (artist, album or track). Artist has a name and musical production. Album has an artist, name and publication date. Track has an artist, possibly an album and name. Each written review is also accompanied with a star rating from 1 to 5.
+:pencil2: Concepts: user, review, artist, album, track, genre is a property... User has a nickname, email and password, and a right to submit reviews, as well as modify and delete its own reviews. Review has a written part, star rating, submission date, info of the user who wrote it, and target (artist, album or track). Artist has a name and musical production. Album has an artist, name and publication date. Track has an artist, possibly an album and name. 
 
 
 
@@ -186,13 +184,13 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 
 
-:pencil2: The RevMusic API could be used by clients to easily add a review system to, e.g., an online music store or a fan site. To display reviews on any site, the client only needs to request the relevant reviews and handle the visualization of data returned by the API. This allows sites to make their review system look distinctly different from others, even in cases where the same API is used. Additionally, by using the RevMusic API, adding new reviews to the site for users is as simple as selecting the wanted track or album, typing the review, selecting a score, and pressing send. The site can then pass the reviews contents to the API.
+:pencil2: The RevMusic API could be used by clients to easily add a review system to, e.g., an online music store or a fan site. To display reviews on any site, the client only needs to request the relevant reviews and handle the visualization of data returned by the API. This allows sites to make their review system look distinctly different from others, even in cases where the same API is used. Additionally, by using the RevMusic API, adding new reviews to the site for users is as simple as selecting the wanted album, typing the review, selecting a rating, and pressing send. The site can then pass the reviews contents to the API.
 
 Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews related to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
 
 Application where user can define the genres that they are interested in, and then get to see the reviews for the artists inside the specified genres in order to discover new artists.
 
-Or finally, an application that allows users to create a list of, e.g., tracks they are interested in, and that would then show new reviews in real-time, so users can see (stalk) what others think about their favorite music.
+Or finally, an application that allows users to create a list of, e.g., albums they are interested in, and that would then show new reviews in real-time, so users can see (stalk) what others think about their favorite music.
 
 ## Related work
 ---
@@ -237,21 +235,27 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Some of the API call responses also include hypermedia. Thus, we classify the Trustpilot API as REST which utilizes hypermedia in some parts.
  
-While we can't state for certain which companies use the API, we can hazard a guess that companies with reviews on Trustpilot use it. So, an example of a clients using the API are the electronics store [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi) and the stock trading App [Robinhood](https://www.trustpilot.com/review/robinhood.com)
+An example client using the API would be, e.g., a store. The client uses the API to obtain reviews for their products to see what people think of them. The store can then engage with their customers by commenting on the reviews through the API.
 
 ### Small overview of Trustpilot Review API calls
 |**Method**|**Short URI**|**Parameters**|**Description**|
 |:--------:|:-----------:|:------------:|:-------------:|
 |GET|/product-reviews/business-units/<br/>{businessUnitId}/reviews|Business ID<br/>sku(Optional)<br/>Locale(Optional)<br/>Product URL(Optional)<br/>Starts (Optional)<br/>...|Returns reviews according to the given specifications.<br/>While sku and Product URL are listed as optional, one of them must be provided|
-|GET|/conversations/{conversationId}/<br/>comments/{commentId}|Conversation ID<br/>Comment ID|Returns a sigle comment based on the given IDs|
+|GET|/conversations/{conversationId}/<br/>comments/{commentId}|Conversation ID<br/>Comment ID|Returns a single comment based on the given IDs|
 |POST|/conversations/{conversationId}/comments|Conversation ID|Creates a new comment for the specified conversation.<br/>The comment's contents is provided in JSON format|
 |GET|product-reviews/business-units/{businessUnitId}|Business ID|Returns a summary of reviews. Contains hypermedia content|
+
+Another example of a similar API is the [Goodreads](https://www.goodreads.com/api/index) API. It also allows its users, among other things, to fetch reviews, this time for books, and comment on reviews. Additionally, it adds a social dimention to clients' applications by providing users with reviews, comments, and book details posted by their friends. Book reviews can be queried based on the books Goodreads ID, ISBN, and title. All three query methods have a different API call. By using the API, users can also, e.g., follow authors, add books to their virtual bookshelves, and modify a list of books they own.
+
+The Goodreads API responds with the JSON format with hypermedia mixed in, thus we classify it as REST utilizing hypermedia with the same reasoning as for the Trustpilot API.
+
+A simple example of a client using the Goodreads API, is an online bookstore. Reviews can be added to books being sold, by querying the API with the book's ISBN. The response can then be used to visaulize the reviews on the book's page. Also, when a user visits a book's page, the users friend list can be obtained thorugh the API, and using the response's data, the user can be shown a list of his/her friends who also own the same book. 
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 ||||  
 |||| 
-|API uses|Tommi Järvenpää|1 hour| 
-|Related Work|Tommi Järvenpää|3 hours|
+|API uses|Tommi Järvenpää|1.5 hour| 
+|Related Work|Tommi Järvenpää|3.5 hours|
 |||| 
