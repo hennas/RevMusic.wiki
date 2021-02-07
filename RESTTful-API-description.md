@@ -95,7 +95,7 @@ You can get a maximum of <strong>1.75 points in this section</strong>
 
 The API makes it possible to search for album reviews based on genre, artist or album name. The number of returned reviews can be controlled by querying only for a given number of the most recent reviews, or determining a time frame during which the returned reviews must have been submitted. API also provides a way to get a summary of the reviews for a given album. The summary comprises the average of the ratings, the total number of the written reviews, and the total number of reviews submitted during the past three months, i.e., a measure of the review activity. Reviews can also be queried based on a username, which makes it possible to follow the album reviews written by certain, perhaps more renowned users. 
 
-Registered users get an access to a wider variety of API functionalities. Besides submitting reviews, they can also modify and delete their own reviews through the API. In addition, they can tag album reviews as useful or delete their tags. Users can also add information about new albums for reviewing and rectify album information. This ensures that the API can provide a wide selection of album reviews from multiple different music genres.
+Registered users get an access to a wider variety of API functionalities. Besides submitting reviews, they can also modify and delete their own reviews through the API. In addition, they can tag album reviews as useful or remove their tags. Users can also add information about new albums for reviewing and rectify already existing album information. This ensures that the API can provide a wide selection of album reviews from multiple different music genres.
 
 The functionalities provided by the API are perfect for any music store, streaming or music listing applications, as the API makes it easy to attach real reviews alongside the albums, and consequently, eliminates the need of the applications to have their own systems for collecting user reviews.
 
@@ -145,13 +145,15 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 
 
-:pencil2: A user has basic information, including username, email and password. User has a right to use the API to submit reviews on albums, modify and delete its own reviews, create a tag on reviews to mark them as useful, delete its own tag, create a new album for reviewing, and modify existing information on albums to correct inaccurate parts. Same user cannot review the same album twice. A user also can also list all the reviews it has written, as well as list all the reviews it has tagged.
+:pencil2: A user has basic information, including username, email and password. User has a right to use the API to submit reviews on albums, modify and delete the reviews it has written, create a tag on any review to mark it as useful, delete any tag it has assigned, create a new album for reviewing, and modify existing information on albums to correct inaccurate parts. Same user cannot review the same album twice. A user can also list all the reviews it has written, as well as list all the reviews it has tagged.
 
-A tag is created by an user, and it always targets some review. The same user cannot create several tags to the same review.
+A tag is created by an user, and it always targets some review. The same user cannot tag the same review as useful several times.
 
 A review has a written part, star rating between 1 and 5 (for the album), submission date, info of the user who wrote it, and the number of how many users have found it useful. Review always has a target album for which it has been written.
 
-Album has an artist/artists, name, publication date, genre, duration, and the number of how many reviews it has been given. 
+An album has an artist/artists, name, publication date, genre, duration, and the number of how many reviews it has been given. 
+
+Diagram about the main concepts and relations among them:
 
 ![Concept Diagram](https://raw.githubusercontent.com/hennas/RevMusic/master/uploads/concepts.jpg)
 
