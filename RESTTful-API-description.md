@@ -194,13 +194,13 @@ In this section you can get a maximum of <strong>1.75 points</strong>
 
 
 
-:pencil2: The RevMusic API could be used by clients to easily add a review system to, e.g., an online music store or a fan site. To display reviews on any site, the client only needs to request the relevant reviews and handle the visualization of data returned by the API. This allows sites to make their review system look distinctly different from others, even in cases where the same API is used. Additionally, by using the RevMusic API, adding new reviews to the site for users is as simple as selecting the wanted album, typing the review, selecting a rating, and pressing send. The site can then pass the reviews contents to the API.
+:pencil2: The RevMusic API could be used by clients to easily add a review system to, e.g., an online music store or a fan site. To display reviews on any site, the client only needs to request the relevant reviews and handle the visualization of data returned by the API. This allows sites to make their review system look distinctly different from others, even in cases where the same API is used. Additionally, by using the RevMusic API, adding new reviews to the site for users is as simple as selecting the wanted album, typing the review, selecting a rating, and pressing send. The site can then pass the reviews contents to the API. In the first case, the client would send a GET reviews request to the API with album names as parameter. In the second case, POST review would be called with the parameters being the user's name, review text, and the star rating.
 
-Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews related to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think.
+Another use case for the API is harvesting consumer opinions on music. Record labels, producers, and artists can programmatically request the API for reviews related to their music, and perform any sort of analysis they want, e.g. natural language processing, in order to determine what their fans and critics think. The client uses the API by sending a GET reviews request with parameters set to correspond to their albums.
 
-The third example application using the RevMusic API, is an application which allows users to define genres they are interested in. The application then shows a live feed of new reviews submitted to albums from that genre, allowing users to discover new artists. Alternatively, it can also be used to see (stalk) what others think about the users favorite music.
+The third example application using the RevMusic API, is an application which allows users to define genres they are interested in. The application then shows a live feed of new reviews submitted to albums from that genre, allowing users to discover new artists. Alternatively, it can also be used to see (stalk) what others think about the users favorite music. The client uses the API by periodically sending a GET reviews request with the wanted genre as parameter.
 
-Or finally, a spam bot which uses the API to create new positive or negative reviews or add tags to existing ones in an attempt to sway the public opinion. With a large number of bots this could actually have an effect.
+Or finally, a spam bot which uses the API to create new positive or negative reviews or add tags to existing ones in an attempt to sway the public opinion. With a large number of bots this could actually have an effect. The client uses the API by sending POST reviews requests to certain albums. Additionally, the client requests other users reviews for the same clients and POSTs a "Mark as useful" tag to them.
 
 ## Related work
 ---
@@ -243,8 +243,20 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 :pencil2: The [Trustpilot Product Review API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. It allows its users to get product reviews, comments and conversations, as well as to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Comment related API calls require the comment ID in the URL. Responses returned by the API use the JSON format.
 
-CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Some of the API call responses also include hypermedia. Thus, we classify the Trustpilot API as REST which utilizes hypermedia in some parts.
- 
+CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Some of the API call responses also include hypermedia. An example of this is "Get product review summary", also shown in the table below. Its response contains the following:
+```json
+"links": [
+    {
+      "href": "<Url for the resource>",
+      "method": "<Http method for the resource>",
+      "rel": "<Description of the relation>"
+    }
+  ]
+```
+Thus, we classify the Trustpilot API as REST which utilizes hypermedia in some parts.
+
+While we can't say for certain who uses the TrustPilot API, we can guess that it is used by companies that have reviews on TrustPilot. For example, [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi) has reviews there.
+
 An example client using the API would be, e.g., a store. The client uses the API to obtain reviews for their products to see what people think of them. The store can then engage with their customers by commenting on the reviews through the API.
 
 ### Small overview of Trustpilot Review API calls
@@ -257,12 +269,21 @@ An example client using the API would be, e.g., a store. The client uses the API
 
 Another example of a similar API is the [Goodreads](https://www.goodreads.com/api/index) API. It also allows its users, among other things, to fetch reviews and comment on reviews. Additionally, it adds a social dimention to clients' applications by providing users with reviews, comments, and book details posted by their friends. Book reviews can be queried based on the books Goodreads ID, ISBN, and title. All three query methods have a different API call. By using the API users can also, e.g., follow authors, add books to their virtual bookshelves, and modify a list of books they own.
 
-The Goodreads API responds with the JSON format with hypermedia mixed in, thus we classify it as REST utilizing hypermedia with the same reasoning as for the Trustpilot API.
+The Goodreads API responds with the JSON format and uses the basic uniform interface. Thus, we classify it as pure REST.
+
+A real-world example of a site using the Goodreads API is the Staff Reviews section of [Marathon County's Public Library.](https://www.mcpl.us/catalogs/books/staff-reviews/adults)
 
 A simple example of a client using the Goodreads API is an online bookstore. Reviews can be added to books being sold by querying the API with the book's ISBN. The response can then be used to visualize the reviews on the book's page. In addition, when a user visits a book's page, the user's friend list can be obtained through the API, and using the response's data, the user can be shown a list of his/her friends who also own the same book. 
+
+### Small overview of Goodreads API calls
+|**Method**|**Short URI**|**Parameters**|**Description**|
+|:--------:|:-----------:|:------------:|:-------------:|
+|GET|/book/show.FORMAT|Format<br/>Developer key<br/>Book ID<br/>Text Only<br/>Rating|Returns ratings for the book specified by the Goodreads ID|
+|POST|/friend/add_as_friend.xml|User ID|Add the specified Goodreads user as a friend|
+|DELETE|/review/destroy/12345?format=xml|Review ID|Delete the specified book review|
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Overview + main concepts section|Henna Kokkonen|7h|  
-|API uses + related work|Tommi Järvenpää|5.5h| 
+|API uses + related work|Tommi Järvenpää|6h| 
