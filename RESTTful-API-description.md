@@ -147,7 +147,7 @@ In this section you can get a maximum of <strong>1.5 points:</strong>
 
 :pencil2: A user has basic information, including username, email and password. User has a right to use the API to submit reviews on albums, modify and delete the reviews it has written, create a tag on any review to mark it as useful, delete any tag it has assigned, create a new album for reviewing, and modify existing information on albums to correct inaccurate parts. Same user cannot review the same album twice. A user can also list all the reviews it has written, as well as list all the reviews it has tagged.
 
-A tag is created by an user, and it always targets some review. The same user cannot tag the same review as useful several times.
+A tag can be added by a user to a review in order to mark it as useful. A tag always targets some review. The same user cannot tag the same review as useful several times, but otherwise a user can add a tag of usefulness to as many reviews as the user wants. A user can also remove any tag it has added.
 
 A review has a written part, star rating between 1 and 5 (for the album), submission date, info of the user who wrote it, and the number of how many users have found it useful. Review always has a target album for which it has been written.
 
