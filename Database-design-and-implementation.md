@@ -109,14 +109,57 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 
 :pencil2: *The table can have the following structure*
 
+**User:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+| id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key | 
+| username | string | 50 characters | A user's username | unique = True<br/> nullable = False |  | 
+| email | string | 50 characters | A user's email address | unique = True<br/>nullable = False |  |
+| password | string | 64 characters | SHA256 hash of the users password |  |  |
+|  |  |  |  |  |  |
+
+**Album:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+| id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
+| title | string | 250 characters | Album title |  |  |
+| publication_date | datetime |  | When an album was published | nullable = True |  |
+| duration | integer | positive numbers | Album length in minutes | nullable = True |  |
+| artist | string |  | Album's performer | ?? | ?? |
+| genre | string |  | Album's genre | ?? | ?? |
+
+**Review:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+| id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
+| user_id | string | 50 characters | User who wrote the review | ?? | ?? |
+| album_id  | integer | positive numbers | Album that the review targets | ?? | ?? |
+| content | text |  | Textual contents of the review |  |  |
+| star_rating | integer | positive numbers<br/>between 1-5 | Rating given by user |  |  |
+| submission_date | datetime |  | When the review was published |  |  |
+
+**Tag:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+| user_id | string | 50 characters | User who added the tag | ?? | ?? |
+| review_id | integer | positive numbers | Review which the tag was given to | ?? | ?? |
+
+
+**Genre:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+| id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
+| name | string | 128 characters | Genre's name |  |  |
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
+
+Database diagram:<br/>
+![Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/db_diagram.png)
 
 ## Database implementation
 ---
@@ -252,7 +295,7 @@ In this section you can get a maximum of <strong>2.5</strong> points.
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 
-|||| 
+| Creating DB diagram + writing | Tommi Järvenpää | 1.5h | 
 |||| 
 |||| 
 |||| 
