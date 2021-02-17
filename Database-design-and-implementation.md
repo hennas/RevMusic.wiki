@@ -148,14 +148,6 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 | user_id | string | 50 characters | User who added the tag | ?? | ?? |
 | review_id | integer | positive numbers | Review which the tag was given to | ?? | ?? |
 
-
-**Genre:**
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-| id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
-| name | string | 128 characters | Genre's name |  |  |
-
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
 Database diagram:<br/>
