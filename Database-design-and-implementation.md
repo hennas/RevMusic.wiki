@@ -129,7 +129,7 @@ User model encases the registered users. We are only saving the absolute necessa
 | title | string | max 150 characters | Album title | nullable = False |  |
 | artist | string | max 50 characters | Album's performer | nullable = False |  |
 | publication_date | date | any valid date | The date when an album was published | nullable = True |  |
-| duration | integer | positive numbers | Album duration in minutes | nullable = True |  |
+| duration | integer | positive numbers | Album duration in minutes (rounded up to the nearest full minute) | nullable = True |  |
 | genre | string | max 50 characters | Album's genre | nullable = True |  |
 
 Album model encases all the albums that are available for reviewing. The only mandatory, not null information of an album are the album's title and artist. It cannot be required that the title or artist attribute alone should be unique, but in order to avoid doubles of the same album, an unique constraint requiring that the combination of title and artist fields must be unique is added to the model. (It is reasonable to assume that no artist will publish two albums with the same name, or that two different artist with the same name would both publish an album with the same name.)
