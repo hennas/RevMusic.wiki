@@ -107,46 +107,60 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 
 ---
 
-:pencil2: *The table can have the following structure*
+:pencil2:
 
 **User:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 | id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key | 
-| username | string | 50 characters | A user's username | unique = True<br/> nullable = False |  | 
-| email | string | 50 characters | A user's email address | unique = True<br/>nullable = False |  |
-| password | string | 64 characters | SHA256 hash of the users password |  |  |
+| username | string | max 50 characters |  | unique = True<br/> nullable = False |  | 
+| email | string | max 50 characters |  | unique = True<br/>nullable = False |  |
+| password | string | max 64 characters | SHA256 hash of the users password | nullable = False |  |
 |  |  |  |  |  |  |
+
+User model encases the registered users. We are only saving the absolute necessary from the users, i.e., their username, email and password. None of the fields can contain null values, and usernames and emails must be unique. Password is saved in the hashed form.
 
 **Album:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 | id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
-| title | string | 250 characters | Album title |  |  |
-| publication_date | datetime |  | When an album was published | nullable = True |  |
-| duration | integer | positive numbers | Album length in minutes | nullable = True |  |
-| artist | string |  | Album's performer | ?? | ?? |
-| genre | string |  | Album's genre | ?? | ?? |
+| title | string | max 150 characters | Album title | nullable = False |  |
+| artist | string | max 50 characters | Album's performer | nullable = False |  |
+| publication_date | date | any valid date | The date when an album was published | nullable = True |  |
+| duration | integer | positive numbers | Album duration in minutes | nullable = True |  |
+| genre | string | max 50 characters | Album's genre | nullable = True |  |
+
+Album model encases all the albums that are available for reviewing. The only mandatory, not null information of an album are the album's title and artist. It cannot be required that the title or artist attribute alone should be unique, but in order to avoid doubles of the same album, an unique constraint requiring that the combination of title and artist fields must be unique is added to the model. (It is reasonable to assume that no artist will publish two albums with the same name, or that two different artist with the same name would both publish an album with the same name.)
+
+Album info can be added only by registered users, but we are not saving any information of the user who has added the album info into this model.
+
+We are assuming that each album can have only one primary artist, we are not addressing the situation where several artists have made an album in collaboration; we assume that such collaborations would have some sort of new artist name, i.e., a single artist name that covers all the artists involved.
 
 **Review:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 | id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
-| user_id | string | 50 characters | User who wrote the review | ?? | ?? |
-| album_id  | integer | positive numbers | Album that the review targets | ?? | ?? |
-| content | text |  | Textual contents of the review |  |  |
-| star_rating | integer | positive numbers<br/>between 1-5 | Rating given by user |  |  |
-| submission_date | datetime |  | When the review was published |  |  |
+| user_id | string | 50 characters | User who wrote the review | nullable = False | Foreign key, references the user that submitted the review |
+| album_id  | integer | positive numbers | Album that the review targets | nullable = False | Foreign key, references the album that the review is about |
+| content | text | any text string up to 50kB | Textual/written contents of the review | nullable = False |  |
+| star_rating | integer | positive numbers<br/>between 1-5 | Rating given by user (for the album) | nullable = False |  |
+| submission_date | date | any valid date | The date when the review was submitted| nullable = False |  |
+
+Review model encases all the written reviews. Nulls are not allowed for any attribute. User_id and album_id are foreign keys, and the deletion of their target rows will lead to the deletion of all associated reviews (cascade, same for updates even though in this case the foreign key addresses the primary key, which should not change). We add an unique constraint requiring that the combination of user_id and album_id columns must be unique to prevent the same user from reviewing the same album twice.
 
 **Tag:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-| user_id | string | 50 characters | User who added the tag | ?? | ?? |
-| review_id | integer | positive numbers | Review which the tag was given to | ?? | ?? |
+| id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
+| user_id | integer | positive numbers | User who added the tag | nullable = False | Foreign key, references the user who added the tag |
+| review_id | integer | positive numbers | Review which the tag was given to | nullable = False | Foreign key, references the review to which the tag was added |
+| meaning | string | either string "useful" or "not useful" | what sentiment the tag indicates | default = "useful"<br/>nullable = False | |
+
+Tag model encases all the tags a user has added to reviews.
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
