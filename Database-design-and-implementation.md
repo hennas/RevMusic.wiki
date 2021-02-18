@@ -143,9 +143,9 @@ We are assuming that each album can have only one primary artist, we are not add
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 | id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
-| user_id | string | 50 characters | User who wrote the review | nullable = False | Foreign key, references the user that submitted the review |
-| album_id  | integer | positive numbers | Album that the review targets | nullable = False | Foreign key, references the album that the review is about |
-| content | text | any text string up to 50kB | Textual/written contents of the review | nullable = False |  |
+| user_id | integer | positive numbers | User who wrote the review | nullable = False | Foreign key, references the user model |
+| album_id  | integer | positive numbers | Album that the review targets | nullable = False | Foreign key, references the album model |
+| content | text | any text string up to 50kB | Textual/written contents of the review | nullable = False ||
 | star_rating | integer | positive numbers<br/>between 1-5 | Rating given by user (for the album) | nullable = False |  |
 | submission_date | date | any valid date | The date when the review was submitted| nullable = False |  |
 
@@ -156,8 +156,8 @@ Review model encases all the written reviews. Nulls are not allowed for any attr
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 | id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
-| user_id | integer | positive numbers | User who added the tag | nullable = False | Foreign key, references the user who added the tag |
-| review_id | integer | positive numbers | Review which the tag was given to | nullable = False | Foreign key, references the review to which the tag was added |
+| user_id | integer | positive numbers | User who added the tag | nullable = False | Foreign key, references the user model |
+| review_id | integer | positive numbers | Review which the tag was given to | nullable = False | Foreign key, references the review model |
 | meaning | string | either string "useful" or "not useful" | what sentiment the tag indicates | default = "useful"<br/>nullable = False | |
 
 Tag model encases all the tags a user has added to reviews.
