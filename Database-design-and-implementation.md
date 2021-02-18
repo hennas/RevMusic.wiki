@@ -166,7 +166,7 @@ Tag model encases all the tags a user has added to reviews.
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
 Database diagram:<br/>
-![Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/db_diagram.png)
+![Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/dbDiagram.png)
 
 ## Database implementation
 ---
