@@ -145,6 +145,7 @@ We are assuming that each album can have only one primary artist, we are not add
 | id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
 | user_id | integer | positive numbers | User who wrote the review | nullable = False | Foreign key, references the user model |
 | album_id  | integer | positive numbers | Album that the review targets | nullable = False | Foreign key, references the album model |
+| title | string | max 150 characters | A title for the review (given by user) | nullable = False |  |
 | content | text | any text string up to 50kB | Textual/written contents of the review | nullable = False ||
 | star_rating | integer | positive numbers<br/>between 1-5 | Rating given by user (for the album) | nullable = False |  |
 | submission_date | date | any valid date | The date when the review was submitted| nullable = False |  |
