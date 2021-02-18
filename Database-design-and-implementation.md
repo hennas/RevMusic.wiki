@@ -150,7 +150,7 @@ We are assuming that each album can have only one primary artist, we are not add
 | star_rating | integer | positive numbers<br/>between 1-5 | Rating given by user (for the album) | nullable = False |  |
 | submission_date | date | any valid date | The date when the review was submitted| nullable = False |  |
 
-Review model encases all the written reviews. Nulls are not allowed for any attribute. User_id and album_id are foreign keys, and the deletion of their target rows will lead to the deletion of all associated reviews (cascade, same for updates even though in this case the foreign key addresses the primary key, which should not change). We add an unique constraint requiring that the combination of user_id and album_id columns must be unique to prevent the same user from reviewing the same album twice.
+Review model encases all the written reviews. Nulls are not allowed for any attribute. User_id and album_id are foreign keys, and the deletion of their target rows will lead to the deletion of all associated reviews (cascade, same for updates even though in this case the foreign key addresses the primary key, which should not change). We add an unique constraint requiring that the combination of user_id and album_id attributes must be unique to prevent the same user from reviewing the same album twice.
 
 **Tag:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -161,9 +161,9 @@ Review model encases all the written reviews. Nulls are not allowed for any attr
 | review_id | integer | positive numbers | Review which the tag was given to | nullable = False | Foreign key, references the review model |
 | meaning | string | either string "useful" or "not useful" | what sentiment the tag indicates | default = "useful"<br/>nullable = False | |
 
-Tag model encases all the tags a user has added to reviews.
+Tag model encases all the tags a user has added to reviews. A tag can have two meanings: "useful" or "not useful". User_id references the user that has added the tag, and review_id references the review to which the tag was added. To make sure that no user can add several tags on the same review, we add an unique constraint requiring that the combination of user_id and review_id attributes must be unique.
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+:pencil2:
 
 Database diagram:<br/>
 ![Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/dbDiagram.png)
