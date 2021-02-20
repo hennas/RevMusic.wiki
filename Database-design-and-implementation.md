@@ -303,6 +303,6 @@ In this section you can get a maximum of <strong>2.5</strong> points.
 |:------: |:----------:|:----------------:|
 |||| 
 | Creating DB diagram + writing | Tommi Järvenpää | 1.5h | 
-|||| 
+| Adding tests | Tommi Järvenpää | 8.5h | 
 |||| 
 |||| 
