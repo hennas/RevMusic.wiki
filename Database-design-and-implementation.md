@@ -117,7 +117,6 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 | username | string | max 50 characters |  | unique = True<br/> nullable = False |  | 
 | email | string | max 50 characters |  | unique = True<br/>nullable = False |  |
 | password | string | max 64 characters | SHA256 hash of the users password | nullable = False |  |
-|  |  |  |  |  |  |
 
 User model encases the registered users. We are only saving the absolute necessary from the users, i.e., their username, email and password. None of the fields can contain null values, and usernames and emails must be unique. Password is saved in the hashed form.
 
@@ -301,8 +300,7 @@ In this section you can get a maximum of <strong>2.5</strong> points.
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+| Database design + model implementation + tests | Henna Kokkonen | 7h | 
 | Creating DB diagram + writing | Tommi Järvenpää | 1.5h | 
 | Adding tests | Tommi Järvenpää | 8.5h | 
-|||| 
-|||| 
+ 
