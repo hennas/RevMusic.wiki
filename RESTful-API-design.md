@@ -117,10 +117,22 @@ You can get a maximum of 2.5 points after completing this section.
 
 |  Resource name       | Resource url | Resource description |
 |:-------------------: |:------------:|:--------------------:|
-|Resource Name 1       |              |                      |
-|Resource Name 2       |              |                      |
+| All albums | /api/albums/ | Provides a list of all the albums in the API, as well as a way to add an album to the API |
+| Album item | /api/albums/{album}/ | Information about single album, provides also a way to edit the album info |
+| Reviews by album | /api/albums/{album}/reviews/ | A list of all the reviews associated with a selected album, as well as a way to add a new review to the album |
+| Review item | /api/albums/{album}/reviews/{review}/ | Information about single review associated with a given album; the user who has submitted the review can edit or delete it |
+| Tags by review | /api/albums/{album}/reviews/{review}/tags/ | A list of all the tags associated with a review; a way for a user to add a new tag |
+| Tag item | /api/albums/{album}/reviews/{review}/tags/{tag}/ | A single tag, the user who has added the tag can edit or delete it |
+| Review search | /api/reviews/ | Provides a general way to search reviews based on genre or username (filter options given as parameters) (?) |
+| All users | /api/users/ | Provides a list of all users (?) |
+| User item | /api/users/{user}/ | A way for user to edit its info (?) |
+| Reviews by user | /api/users/{user}/reviews/ | A way for a user to get a list of all the reviews it has submitted (?) |
+| Tags by user | /api/users/{user}/tags/ | A way for a user to get a list of all tags it has added (?) |
 
+Pitää ehkä lisätä tietokantaan joitakin kenttiä, esim Tag tarvitsisi jonkin uniikin tunnisteen, jotta Tag item resurssin ei tarvitse käyttää primary key arvoa URI:ssa... User malliin olisi ehkä hyvä lisätä join date? 
 
+Resurssien suhteen pitää miettiä arvostelujen hakua, ja käyttäjään liittyviä /api/users/... resursseja
+ 
 :pencil2: *Draw here your state machine diagram*
 
 
