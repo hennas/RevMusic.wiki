@@ -117,22 +117,18 @@ You can get a maximum of 2.5 points after completing this section.
 
 |  Resource name       | Resource url | Resource description |
 |:-------------------: |:------------:|:--------------------:|
-| All albums | /api/albums/ | Provides a list of all the albums in the API, as well as a way to add an album to the API |
-| Album item | /api/albums/{album}/ | Information about single album, provides also a way to edit the album info |
-| Reviews by album | /api/albums/{album}/reviews/ | A list of all the reviews associated with a selected album, as well as a way to add a new review to the album |
-| Review item | /api/albums/{album}/reviews/{review}/ | Information about single review associated with a given album; the user who has submitted the review can edit or delete it |
-| Tags by review | /api/albums/{album}/reviews/{review}/tags/ | A list of all the tags associated with a review; a way for a user to add a new tag |
-| Tag item | /api/albums/{album}/reviews/{review}/tags/{tag}/ | A single tag, the user who has added the tag can edit or delete it |
-| Review search | /api/reviews/ | Provides a general way to search reviews based on genre or username (filter options given as parameters) (?) |
-| All users | /api/users/ | Provides a list of all users (?) |
-| User item | /api/users/{user}/ | A way for user to edit its info (?) |
-| Reviews by user | /api/users/{user}/reviews/ | A way for a user to get a list of all the reviews it has submitted (?) |
-| Tags by user | /api/users/{user}/tags/ | A way for a user to get a list of all tags it has added (?) |
+| AlbumCollection | /api/albums/ | Provides a list of all the albums in the API, as well as a way to add an album to the API |
+| AlbumItem | /api/albums/{album}/ | Information about single album, provides also a way to edit the album info |
+| ReviewsByAlbum | /api/albums/{album}/reviews/ | A list of all the reviews associated with the selected album, as well as a way to add a new review to the album |
+| TagsByReview | /api/albums/{album}/reviews/{review}/tags/ | A list of all the tags associated with a review; a way for a user to add a new tag |
+| ReviewCollection | /api/reviews/ | As default, provides a list of all reviews in the API; query parameters can be used to search reviews based on album name, artist name, genre, username or timeframe (i.e. filter returned reviews based on different attributes) |
+| UserCollection | /api/users/ | Provides a list of all users |
+| UserItem | /api/users/{user}/ | A representation of user item; a way for user to edit its info |
+| ReviewsByUser | /api/users/{user}/reviews/ | A way for a user to get a list of all the reviews it has submitted |
+| TagsByUser | /api/users/{user}/tags/ | A way for a user to get a list of all tags it has added |
+| ReviewItem | /api/albums/{album}/reviews/{review}/ <br> /api/users/{user}/reviews/{review}/ | A representation of single review for a certain album by a certain user; the user who has submitted the review can edit or delete it |
+| TagItem | /api/albums/{album}/reviews/{review}/tags/{tag}/ <br> /api/users/{user}/tags/{tag}/ | A representation of tag item, the user who has added the tag can edit or delete it |
 
-Pitää ehkä lisätä tietokantaan joitakin kenttiä, esim Tag tarvitsisi jonkin uniikin tunnisteen, jotta Tag item resurssin ei tarvitse käyttää primary key arvoa URI:ssa... User malliin olisi ehkä hyvä lisätä join date? 
-
-Resurssien suhteen pitää miettiä arvostelujen hakua, ja käyttäjään liittyviä /api/users/... resursseja
- 
 :pencil2: *Draw here your state machine diagram*
 
 
@@ -171,16 +167,20 @@ You can get a maximum of 0.75 points after completing this section.
 
 ___
 
-:pencil2: *This table might serve you as a guide*
+:pencil2: We are not using PATCH
 
-|         | **GET**|**PUT**|**PATCH**|**POST**|**DELETE**|
-|:------: |:------:|:-----:|:-------:|:------:|:--------:|
-|Resource Name 1|||||| 
-|Resource Name 2||||||  
-|Resource Name 3||||||  
-|Resource Name 4|||||| 
-|Resource Name 5||||||  
-
+|         | **GET**|**PUT**|**POST**|**DELETE**|
+|:------: |:------:|:-----:|:------:|:--------:|
+| AlbumCollection |x||x|| 
+| AlbumItem |x|x|||  
+| ReviewsByAlbum |x||x||  
+| TagsByReview |x||x|| 
+| UserCollection |x||||  
+| UserItem |x|x||| 
+| ReviewsByUser |x|||| 
+| TagsByUser |x|||| 
+| ReviewItem |x|x||x| 
+| TagItem |x||x|x| 
 
 
 ## API design
