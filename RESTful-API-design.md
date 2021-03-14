@@ -117,18 +117,33 @@ You can get a maximum of 2.5 points after completing this section.
 
 |  Resource name       | Resource url | Resource description |
 |:-------------------: |:------------:|:--------------------:|
-| AlbumCollection | /api/albums/ | Provides a list of all the albums in the API, as well as a way to add an album to the API |
-| AlbumItem | /api/albums/{album}/ | Information about single album, provides also a way to edit the album info |
-| ReviewsByAlbum | /api/albums/{album}/reviews/ | A list of all the reviews associated with the selected album, as well as a way to add a new review to the album |
-| TagsByReview | /api/albums/{album}/reviews/{review}/tags/ | A list of all the tags associated with a review; a way for a user to add a new tag |
+| AlbumCollection | /api/albums/ | Provides a list of all the albums in the API (for anyone), as well as a way to add an album to the API (for users) |
+| AlbumItem | /api/albums/{album}/ | Information about single album (for anyone), provides also a way to edit or delete the album info (for users) |
+| ReviewsByAlbum | /api/albums/{album}/reviews/ | A list of all the reviews submitted for the associated album (for anyone), as well as a way to add a new review to the album (for users) |
+| ReviewItem | /api/albums/{album}/reviews/{review}/ | A representation of single review for the associated album by a user; the user who has submitted the review can edit or delete it |
 | ReviewCollection | /api/reviews/ | As default, provides a list of all reviews in the API; query parameters can be used to search reviews based on album name, artist name, genre, username or timeframe (i.e. filter returned reviews based on different attributes) |
-| UserCollection | /api/users/ | Provides a list of all users |
-| UserItem | /api/users/{user}/ | A representation of user item; a way for user to edit its info |
+| UserCollection | /api/users/ | Provides a list of all users, and a way to add new users to the collection |
+| UserItem | /api/users/{user}/ | A representation of user item; a way for a user to edit or delete its info |
 | ReviewsByUser | /api/users/{user}/reviews/ | A way for a user to get a list of all the reviews it has submitted |
-| TagsByUser | /api/users/{user}/tags/ | A way for a user to get a list of all tags it has added |
-| ReviewItem | /api/albums/{album}/reviews/{review}/ <br> /api/users/{user}/reviews/{review}/ | A representation of single review for a certain album by a certain user; the user who has submitted the review can edit or delete it |
-| TagItem | /api/albums/{album}/reviews/{review}/tags/{tag}/ <br> /api/users/{user}/tags/{tag}/ | A representation of tag item, the user who has added the tag can edit or delete it |
+| TagsByUser | /api/users/{user}/tags/ | A way for a user to get a list of all tags it has added to reviews, as well as a way to add new tags |
+| TagItem | /api/users/{user}/tags/{tag}/ | A representation of tag item, the user who has added the tag can edit or delete it |
 
+URI tree:
+```
+api
+├── albums
+│   └── {album}
+│        └── reviews
+│            └── {review}
+├── reviews
+│
+└── users
+    └── {user}
+         ├── tags
+         │   └── {tag}
+         │ 
+         └── reviews
+```
 :pencil2: *Draw here your state machine diagram*
 
 
@@ -172,16 +187,15 @@ ___
 |         | **GET**|**PUT**|**POST**|**DELETE**|
 |:------: |:------:|:-----:|:------:|:--------:|
 | AlbumCollection |x||x|| 
-| AlbumItem |x|x|||  
+| AlbumItem |x|x||x|  
 | ReviewsByAlbum |x||x||  
-| TagsByReview |x||x|| 
-| UserCollection |x||||  
-| UserItem |x|x||| 
-| ReviewsByUser |x|||| 
-| TagsByUser |x|||| 
 | ReviewItem |x|x||x| 
-| TagItem |x||x|x| 
-
+| ReviewCollection |x|||| 
+| UserCollection |x||x||  
+| UserItem |x|x||x| 
+| ReviewsByUser |x|||| 
+| TagsByUser |x||x|| 
+| TagItem |x|x||x| 
 
 ## API design
 
@@ -256,6 +270,7 @@ You can get a maximum of 13.75 points in this section:
 
 :pencil2: <strong>Include here the link to the hypermedia API documentation </strong>
 
+[Link to RevMusic API documentation](https://revmusic.docs.apiary.io/)
 
 
 ## REST conformance
@@ -304,14 +319,19 @@ You can get a maximum of 8.0 points in this section:
 
 
 
-:pencil2: *Write here your text*
+:pencil2: 
 
+**Addressability** In our API, every resource is exposed by an URI, and there is no URIs that would address more than one resource. URIs can be copied and shared through any medium, e.g., email.
+
+**Uniform interface** Every HTTP method (GET, POST, PUT and DELETE) works always in the same standardized way in our API. GET never modifies anything, it always returns a representation of the resource. POST creates a new instance to the target collection; URI of the new instance is not known beforehand when POST is used. PUT replaces the target resource with a new representation when the URI for the resource is known. DELETE always deletes the target resource.
+
+**Connectedness** Our API has no isolated resources: every resource representation contains links to other resources, and there is also links to it from other resources (as seen in the state diagram). From every resource, there is a link path to any other resource. Every link has a relation that describes the relation between the source and destination resources.
+
+**Statelessness** Our API handles every HTTP request in isolation: everything it needs to carry out a request is given in the request, it does not need to know anything about the previous requests by the same client, and the API works based on the current resource state. However, through hypermedia controls the API does provide the client information about possible future states.
 
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
+| API design + documentation | Henna Kokkonen | 25h | 
 |||| 
