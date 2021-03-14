@@ -166,7 +166,7 @@ Unique_name field will be used in resource URLs; it is a combination of review t
 | user_id | integer | positive numbers | User who added the tag | nullable = False | Foreign key, references the user model |
 | review_id | integer | positive numbers | Review which the tag was given to | nullable = False | Foreign key, references the review model |
 | meaning | string | either string "useful" or "not useful" | what sentiment the tag indicates | default = "useful"<br/>nullable = False | |
-| submission_date | datetime | any valid datetime | The datetime when the tag was added | nullable = False |  |
+| date_created | datetime | any valid datetime | The datetime when the tag was added | nullable = False |  |
 
 Tag model encases all the tags a user has added to reviews. A tag can have two meanings: "useful" or "not useful". User_id references the user that has added the tag, and review_id references the review to which the tag was added. To make sure that no user can add several tags on the same review, we add an unique constraint requiring that the combination of user_id and review_id attributes must be unique.
 
