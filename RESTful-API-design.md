@@ -145,7 +145,7 @@ api
          └── reviews
 ```
 :pencil2: *Draw here your state machine diagram*
-
+![State Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/state_diagram.jpg)
 
 
 ## Uniform interface
@@ -334,4 +334,4 @@ You can get a maximum of 8.0 points in this section:
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 | API design + documentation | Henna Kokkonen | 25h | 
-|||| 
+| Documentation + State Diagram | Tommi Järvenpää | 19h | 
