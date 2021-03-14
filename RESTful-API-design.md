@@ -197,6 +197,28 @@ ___
 | TagsByUser |x||x|| 
 | TagItem |x|x||x| 
 
+GET to /api/albums/ returns a list of all possible albums in the API, the listed album information includes unique_name for the album, album title and artist. POST to /api/albums/ creates new album to the collection, album info must be provided in the request body with JSON format. 
+
+GET to /api/albums/{album}/ returns the representation (unique_name, album title, artist, release date, duration, genre) of the specific album if it exists. PUT to /api/albums/{album}/ replaces the representation of the specific album with a new one that must be given in the request body with JSON format. DELETE to /api/albums/{album}/ will delete the specific album instance.
+
+GET to /api/albums/{album}/reviews/ returns a list of all reviews submitted to the specific album in the API, the review information includes review's identifier, username of the reviewer, review title, star rating for the album and submission date. POST to /api/albums/{album}/reviews/ creates a new review for the specific album, review information must be provided in the request body with JSON format. 
+
+GET to /api/albums/{album}/reviews/{review}/ returns the representation (review identifier, username of the reviewer, album title, artist, review's title, review's content, star rating for the album and submission date) of the specific review for the specific album. PUT to /api/albums/{album}/reviews/{review}/ replaces the representation of the specific review with a new one that must be given in the request body with JSON format. DELETE to /api/albums/{album}/reviews/{review}/ will delete the specific review instance.
+
+GET to /api/reviews/ returns a list of all reviews submitted to the API (query parameters can be used to filter the results), the listed review information includes review's identifier, username of the reviewer, album title, review title, star rating for the album and submission date.
+
+GET to /api/users/ returns a list of all users in the API, the listed information includes only the username. POST to /api/users/ creates a new user to the collection, user information must be provided in the request body with JSON format.
+
+GET to /api/users/{user}/ returns the representation (username and email address) of the specific user. PUT to /api/users/{user}/ replaces the representation of the specific user with a new one that must be given in the request body with JSON format. DELETE to /api/users/{user}/ will delete the specific user instance.
+
+GET to /api/users/{user}/reviews/ returns a list of all the reviews submitted by the specific user, the listed review information includes review's identifier, album's title, review title, star rating for the album and submission date.
+
+GET to /api/users/{user}/tags/ returns a list of all the tags that the specific user has added to reviews, the listed tag information includes tag's identifier and review's identifier. POST to /api/users/{user}/tags/ creates a new tag to the specific user's collection, tag information must be provided in the request body with JSON format.
+
+GET to /api/users/{user}/tags/{tag}/ returns the representation (tag's identifier, review's identifier, meaning of the tag and the date when the tag was created) of the specific tag by specific user. PUT to /api/users/{user}/tags/{tag}/ replaces the representation of the specific tag with a new one that must be given in the request body with JSON format. DELETE to /api/users/{user}/tags/{tag}/ will delete the specific tag instance.
+
+Note that all the POST, PUT and DELETE requests should be accessible only for the registered users, and any request that gets, edits or deletes information of/by a specific user should be accessible only by the said user. Currently, our design does not consider authorization but we plan to add it if there is enough time for it.
+
 ## API design
 
 ---
