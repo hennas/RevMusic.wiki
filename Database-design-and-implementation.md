@@ -125,7 +125,7 @@ User model encases the registered users. We are only saving the absolute necessa
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 | id | integer | positive numbers |  | unique = True<br/>nullable = False | primary key |
-| unique_name | string | format: title_publication_date | Unique name for album, combination of album and publication date | unique = True<br/>nullable = False | |
+| unique_name | string | max 200 characters | Unique name for an album | unique = True<br/>nullable = False |  |
 | title | string | max 150 characters | Album title | nullable = False |  |
 | artist | string | max 50 characters | Album's performer | nullable = False |  |
 | publication_date | date | any valid date | The date when an album was published | nullable = True |  |
