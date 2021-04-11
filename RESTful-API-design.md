@@ -147,6 +147,13 @@ api
 :pencil2: *Draw here your state machine diagram*
 ![State Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/state_diagram.jpg)
 
+Note: Tag problem
+
+In the current design, a tag can only be added by sending a POST request to the TagsByUser resource, which means that the target review must be given in the request body (request must contain a field with the URL of the review to which the tag is to be added), because the URL of that resource does not contain the review identifier. Another problem with this is the fact that there is no hypermedia control from the review item that would tell the client how to add a tag to the review (user not known). 
+
+There is also no point to create a resource TagsByReview with an URL /api/albums/{album}/reviews/{review}/tags/ that would have a GET for listing all the tags added to a review and a POST for adding a tag to the review, because this kind of collection is pointless; currently, the representation of a review item contains information of all the tags that have been added to it in the form of a dictionary. For example, the representation can have a field "tags: {'useful': 8, 'not useful': 5}", which means that 8 users have found the review as useful, and 5 as not useful. This kind of summary in the representation is a lot more sensible than having a resource for listing all the related tags.
+
+
 
 ## Uniform interface
 
