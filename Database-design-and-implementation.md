@@ -118,7 +118,7 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 | email | string | max 50 characters; must be valid email form |  | unique = True<br/>nullable = False |  |
 | password | string | max 64 characters | SHA256 hash of the users password | nullable = False |  |
 
-User model encases the registered users. We are only saving the absolute necessary from the users, i.e., their username, email and password. None of the fields can contain null values, and usernames and emails must be unique. Password is saved in the hashed form.
+User model encases the registered users. We are only saving the absolute necessary from the users, i.e., their username, email and password. None of the fields can contain null values, and usernames and emails must be unique. Password is saved in the hashed form. (Note: email form validity is checked on the application side)
 
 **Album:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -132,13 +132,13 @@ User model encases the registered users. We are only saving the absolute necessa
 | duration | time | valid times | Album duration in the format HH:MM:SS | nullable = True |  |
 | genre | string | max 50 characters | Album's genre | nullable = True |  |
 
-Album model encases all the albums that are available for reviewing. The only mandatory, not null information of an album are the album's title and artist. It cannot be required that the title or artist attribute alone should be unique, but in order to avoid doubles of the same album, an unique constraint requiring that the combination of title and artist fields must be unique is added to the model. (It is reasonable to assume that no artist will publish two albums with the same name, or that two different artist with the same name would both publish an album with the same name.)
+Album model encases all the albums that are available for reviewing. The only mandatory, not null information of an album are the album's unique_name, title and artist. In order to avoid doubles of the same album, an unique constraint requiring that the combination of title and artist fields must be unique is added to the model. (It is reasonable to assume that an artist would not publish two albums with the same name, or that two different artist with the same name would not both publish an album with the same name.)
 
 Album info can be added only by registered users, but we are not saving any information of the user who has added the album info into this model.
 
 We are assuming that each album can have only one primary artist, we are not addressing the situation where several artists have made an album in collaboration; we assume that such collaborations would have some sort of new artist name, i.e., a single artist name that covers all the artists involved.
 
-Unique_name field well be used in the resource URLs. The task of creating the unique_name falls to the user. Ideally, the album's lowercased title is used, but if it's taken, the second preferrable option is the title_artist format. So if the title of an album was Mayhem and the artist was Burzum, the unique_name would be mayhem_burzum. We are assuming that there are no albums with the same title and artist.
+Unique_name field is an unique identifier for an album (will be used in the resource URLs). The task of creating the unique_name falls to the user. Ideally, the album's lowercased title is used, but if it's taken, the second preferable option is the title_artist format. This means that, e.g., if the title of an album was Mayhem and the artist was Burzum, the unique_name would be mayhem_burzum. Note that this unique field does not remove the need for the unique constraint between title and artist fields. For example, if database already has an album where the unique_name is the album title lowercased, and somebody tries to add a new album where title and artist are exactly the same, but the unique_name is now in the from title_artist, the unique constraint will prevent this addition. (Of course this assumes that title and artist names are always given in the same correct, 'official' form, i.e., no typos, same capitalization)
 
 **Review:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -155,7 +155,7 @@ Unique_name field well be used in the resource URLs. The task of creating the un
 
 Review model encases all the written reviews. Nulls are not allowed for any attribute. User_id and album_id are foreign keys, and the deletion of their target rows will lead to the deletion of all associated reviews (cascade, same for updates even though in this case the foreign key addresses the primary key, which should not change). We add an unique constraint requiring that the combination of user_id and album_id attributes must be unique to prevent the same user from reviewing the same album twice.
 
-Identifier field will be used in resource URLs; it is a combination of "review_" and the review's submission/modification datetime. For example, if review was submitted 12.4.2015 14:30:21, identifier would be review_12042015143021. We are assuming that there are no reviews submitted at exactly the same time.
+The unique identifier field will be used in resource URLs; it is a combination of "review_" and the review's submission/modification datetime. For example, if the review was submitted at 2015-04-12 14:30:21, identifier would be review_20150412143021. We are assuming that there are no reviews submitted at exactly the same time.
 
 **Tag:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -168,9 +168,9 @@ Identifier field will be used in resource URLs; it is a combination of "review_"
 | meaning | string | either string "useful" or "not useful" | what sentiment the tag indicates | default = "useful"<br/>nullable = False | |
 | date_created | datetime | any valid datetime | The datetime when the tag was added | nullable = False |  |
 
-Tag model encases all the tags a user has added to reviews. A tag can have two meanings: "useful" or "not useful". User_id references the user that has added the tag, and review_id references the review to which the tag was added. To make sure that no user can add several tags on the same review, we add an unique constraint requiring that the combination of user_id and review_id attributes must be unique.
+Tag model encases all the tags a user has added to reviews. A tag can have two meanings: "useful" or "not useful". (Note: we are using string instead of numbers to make this expandable so that at some point, users could make their custom tags which naturally cannot be known beforehand) User_id references the user that has added the tag, and review_id references the review to which the tag was added. To make sure that no user can add several tags on the same review, we add an unique constraint requiring that the combination of user_id and review_id attributes must be unique.
 
-Identifier field will be used in resource URLs; it is a combination of "tag_" and submission date (when the tag was added). For example, if a user added a tag at 12.4.2015 14:30:21, identifier would be tag_12042015143021. We are assuming that there are no tags added at exactly the same time.
+The unique identifier field will be used in resource URLs; it is a combination of "tag_" and submission date (when the tag was added). For example, if a user added a tag at 2015-04-12 14:30:21, the identifier would be tag_20150412143021. We are assuming that there are no tags added at exactly the same time.
 
 :pencil2:
 
