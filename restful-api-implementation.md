@@ -74,8 +74,18 @@ A list of all implemented resources. Consider that not all resources that you ha
 
 
 
-:pencil2: *Write here your text*
+:pencil2: Implemented resources and the methods they support:
 
+|         | **GET**|**PUT**|**POST**|**DELETE**|
+|:------: |:------:|:-----:|:------:|:--------:|
+| AlbumCollection |x||x|| 
+| AlbumItem |x|x||x|  
+| ReviewsByAlbum |x||x||  
+| ReviewItem |x|x||x| 
+| ReviewCollection |x|||| 
+| UserCollection |x||x||  
+| UserItem |x|x||x| 
+| ReviewsByUser |x|||| 
 
 
 ## Resources implementation
