@@ -113,7 +113,7 @@ You can get a maximum of 2.5 points after completing this section.
 
 ---
 
-:pencil2: *This table might serve you as a guide*
+:pencil2: Resource table:
 
 |  Resource name       | Resource url | Resource description |
 |:-------------------: |:------------:|:--------------------:|
@@ -144,14 +144,14 @@ api
          │ 
          └── reviews
 ```
-:pencil2: *Draw here your state machine diagram*
+:pencil2: State machine diagram:
 ![State Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/state_diagram.jpg)
 
 Note: Tag problem
 
 In the current design, a tag can only be added by sending a POST request to the TagsByUser resource, which means that the target review must be given in the request body (request must contain a field with the URL of the review to which the tag is to be added), because the URL of that resource does not contain the review identifier. Another problem with this is the fact that there is no hypermedia control from the review item that would tell the client how to add a tag to the review (user not known). 
 
-There is also no point to create a resource TagsByReview with an URL /api/albums/{album}/reviews/{review}/tags/ that would have a GET for listing all the tags added to a review and a POST for adding a tag to the review, because this kind of collection is pointless; currently, the representation of a review item contains information of all the tags that have been added to it in the form of a dictionary. For example, the representation can have a field "tags: {'useful': 8, 'not useful': 5}", which means that 8 users have found the review as useful, and 5 as not useful. This kind of summary in the representation is a lot more sensible than having a resource for listing all the related tags.
+There is also no point to create a resource TagsByReview with an URL /api/albums/{album}/reviews/{review}/tags/ that would have a GET for listing all the tags added to a review and a POST for adding a tag to the review. This kind of collection is pointless, as currently, the representation of a review item contains information of all the tags that have been added to it in the form of a dictionary. For example, the representation can have a field "tags: {'useful': 8, 'not useful': 5}", which means that 8 users have found the review as useful, and 5 as not useful. This kind of summary in the representation is a lot more sensible than having a resource for listing all the related tags.
 
 
 
@@ -350,9 +350,9 @@ You can get a maximum of 8.0 points in this section:
 
 :pencil2: 
 
-**Addressability** In our API, every resource is exposed by an URI, and there is no URIs that would address more than one resource. URIs can be copied and shared through any medium, e.g., email.
+**Addressability** In our API, every resource is exposed by an URL, and there is no URLs that would address more than one resource. URLs can be copied and shared through any medium, e.g., email. For example, URL "/albums/" always addresses the album collection resource, no other resources
 
-**Uniform interface** Every HTTP method (GET, POST, PUT and DELETE) works always in the same standardized way in our API. GET never modifies anything, it always returns a representation of the resource. POST creates a new instance to the target collection; URI of the new instance is not known beforehand when POST is used. PUT replaces the target resource with a new representation when the URI for the resource is known. DELETE always deletes the target resource.
+**Uniform interface** Every HTTP method (GET, POST, PUT and DELETE) works always in the same standardized way in our API. GET never modifies anything, it always returns a representation of the resource. POST creates a new instance to the target collection; URL of the new instance is not known beforehand when POST is used. PUT replaces the target resource with a new representation when the URL for the resource is known. DELETE always deletes the target resource.
 
 **Connectedness** Our API has no isolated resources: every resource representation contains links to other resources, and there is also links to it from other resources (as seen in the state diagram). From every resource, there is a link path to any other resource. Every link has a relation that describes the relation between the source and destination resources.
 
