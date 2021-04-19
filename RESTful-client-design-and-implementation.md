@@ -77,7 +77,7 @@ You can get a maximum of 1.0 points in this section:
 
 ---
 
-:pencil2: Client application is a review site that utilizes our API to fetch albums for reviewing, submit reviews and search reviews.
+:pencil2: Client application is a music review site that provides its user a way to search for albums, see a listing of the albums and select an album from the list in order to submit a review for it. User can also see a listing of album reviews in the site, and search for different reviews. The client utilizes five resources from our API: album collection (GET and POST), album item (GET, PUT, DELETE), review collection (GET), reviews by album (GET and POST), and review item (GET)
 
 ### Functional requirements
 
