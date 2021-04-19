@@ -77,6 +77,8 @@ You can get a maximum of 1.0 points in this section:
 
 ---
 
+:pencil2: Client application is a review site that utilizes our API to fetch albums for reviewing, submit reviews and search reviews.
+
 ### Functional requirements
 
 ---
