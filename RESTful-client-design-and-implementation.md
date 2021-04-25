@@ -292,11 +292,46 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
 
+### Client Front end:
+![Client frontend](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_1.png)
+
+### Album buttons:
+
+![Album buttons](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_2.png)
+
+### Basic album search:
+
+![Basic album search](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_3.png)
+
+### Review search:
+
+![Review search](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_4.png)
+
+### Edit album:
+
+![Edit album](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_5.png)
+
+### Delete album:
+
+![Delete album](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_6.png)
+
+### Review album:
+
+![Review album](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_7.png)
+
+### Show full review:
+
+![Show full review](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_8.png)
+
+### LastFM search:
+
+![LastFM search](https://github.com/hennas/RevMusic/blob/master/uploads/screenshot_9.png)
+
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 
-|||| 
+|Client HTML, css, index.js|Tommi Järvenpää|17h| 
 |||| 
 |||| 
 |||| 
