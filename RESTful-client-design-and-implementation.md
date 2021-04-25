@@ -123,12 +123,19 @@ You can get a maximum of 2.0 points in this section:
 ![Use Case Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/use_cases.png)
 
 User wants to add album to the site in case it was not found -> POST to album collection resource
+
 User wants to search for albums based on different attributes -> GET to album collection
+
 User wants to see album info -> GET to album item
+
 User sees album info and then wants to edit it -> PUT to album item
+
 User sees album info and wants to delete it -> DELETE to album item
+
 User sees album info and notes that it is the album she/he wants to review -> POST to reviews by album
+
 User wants to search for reviews based on different attributes -> GET to review collection or review by album
+
 User wants to see more information about certain review -> GET to review item
 
 ## Client design
@@ -166,7 +173,9 @@ You can get a maximum of 1.5 points in this section:
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2: GUI layout:
+
+![GUI Layout](https://github.com/hennas/RevMusic/blob/master/uploads/layout.png)
 
 ### Screen workflow
 
