@@ -77,7 +77,9 @@ You can get a maximum of 1.0 points in this section:
 
 ---
 
-:pencil2: Client application is a music review site that provides its user a way to search for albums, see a listing of the albums and select an album from the list in order to submit a review for it. User can also see a listing of album reviews in the site, and search for different reviews. The client utilizes five resources from our API: album collection (GET and POST), album item (GET, PUT, DELETE), review collection (GET), reviews by album (GET and POST), and review item (GET)
+:pencil2: Client application is a music review site that provides its user a way to search for albums, add, edit and delete albums, see a listing of the albums and select an album from the list in order to submit a review for it. User can also see a listing of all the reviews for a selected album, and search for different reviews. The client utilizes five resources from our API: album collection (GET and POST), album item (GET, PUT, DELETE), review collection (GET), reviews by album (GET and POST), and review item (GET)
+
+The site is perfect for any music enthusiastics, who want to share their opinion about albums they listen to, and see what others think about, for example, their favorite albums. A user can also use the site for searching new albums to listen to while also seeing what others have thought about the albums.
 
 ### Functional requirements
 
@@ -116,9 +118,18 @@ You can get a maximum of 2.0 points in this section:
 
 
 
-:pencil2: *Write here your text*
+:pencil2: Use case diagram:
 
+![Use Case Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/use_cases.png)
 
+User wants to add album to the site in case it was not found -> POST to album collection resource
+User wants to search for albums based on different attributes -> GET to album collection
+User wants to see album info -> GET to album item
+User sees album info and then wants to edit it -> PUT to album item
+User sees album info and wants to delete it -> DELETE to album item
+User sees album info and notes that it is the album she/he wants to review -> POST to reviews by album
+User wants to search for reviews based on different attributes -> GET to review collection or review by album
+User wants to see more information about certain review -> GET to review item
 
 ## Client design
 ### GUI layout
