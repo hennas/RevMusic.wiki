@@ -330,8 +330,5 @@ Draw the screen workflow of your client (which are the possible screens that you
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|Client HTML, css, index.js|Tommi Järvenpää|17h| 
-|||| 
-|||| 
-|||| 
+|Use cases, client HTML, css, index.js|Tommi Järvenpää|17h| 
+|GUI layout, workflow diagram, last fm functionality|Henna Kokkonen|16h| 
