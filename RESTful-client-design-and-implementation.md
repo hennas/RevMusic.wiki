@@ -122,7 +122,7 @@ You can get a maximum of 2.0 points in this section:
 
 ![Use Case Diagram](https://github.com/hennas/RevMusic/blob/master/uploads/use_cases.png)
 
-User wants to add album to the site in case it was not found -> POST to album collection resource
+User wants to add album to the site in case she/he did not find the one she/he was looking for -> POST to album collection resource
 
 User wants to search for albums based on different attributes -> GET to album collection
 
@@ -212,7 +212,9 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2: Workflow diagram:
+
+![Workflow diagram](https://github.com/hennas/RevMusic/blob/master/uploads/workflow.png)
 
 ## Client implementation
 
