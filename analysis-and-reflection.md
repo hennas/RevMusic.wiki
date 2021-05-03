@@ -76,8 +76,23 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: *Write here your text*
+:pencil2: RESTful API:
 
+-Tags: we would like to add the tag functionality to our API, because it would be a good way to rate reviews based on how others have found them (were they useful or not). However, in the design we had that 'Tag problem' (explained in DL 3 wiki page). Course assistant gave us two solutions, but we did not use them, as the first was the same we already mentioned on the DL 3 page. The second was to create a top level resource for tags and then filter it, but that did not feel sensible either, because user requires a listing of tag items in order to edit and delete them, but reviews only need the summary (two different resource representations...)
+
+-Authorization: Some functionalities of the API should be only available for the registered API users, so authorization is definitely needed. Unfortunately, we had no time to implement it during this project.
+
+-Limitation that a user can only review the same album once: on retrospect we would most likely remove this limitation, because it would require for certain types of clients that their users should be given a way to create a user into our API, as is the case with our review site client. That is, if the client provides its users a possibility to post reviews to albums and stores the reviews to our API, each user needs their own account into our API.
+
+-Limiting returned items from collections: Currently, only the review collection can be GET while limiting the number of returned items in some way (nlatest, timeframe). Similar functionality should be at least added to album, reviews by album and reviews by user collections, already preparing for the (hypothetical) situation, where the number of albums and reviews in the API would be enormous. (This should include 'revmusic:next' and 'revmusic:previous' hypermedia controls as well.)
+
+-Searching from album collection based on artist, genre or album title: Currently we have implemented a search functionality only for review collection, i.e., results can be filtered using searchwords. Similar search functionality with query parameters for album collection would be very useful.
+
+Client application (music review site):
+
+-Adding users: we did not implement any way for the site's users to create a user into our API, which is needed for adding reviews to albums. Currently, two premade users can be used to add reviews to albums, 'admin' and 'ytc fan', but of course, there is that limitation of one review per user for the same album...
+
+-Showing more results for albums and reviews: Currently, the section showing albums and reviews can only show 6 and 5 results respectively. We should implement a way to see more, e.g., by utilizing scroll box or next/previous functionality.
 
 
 ## Lessons learnt
