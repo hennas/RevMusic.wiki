@@ -94,6 +94,7 @@ Client application (music review site):
 
 -Showing more results for albums and reviews: Currently, the section showing albums and reviews can only show 6 and 5 results respectively. We should implement a way to see more, e.g., by utilizing scroll box or next/previous functionality.
 
+-More flexible search for albums: Currently searching albums from revmusic API requires exact match of album title, artist or genre. Should allow partial matches as well.
 
 ## Lessons learnt
 
@@ -130,8 +131,7 @@ Discuss in this section the things that you would have done differently if you s
 
 
 
-:pencil2: *Write here your text*
-
+:pencil2: Overall we are happy with the way we did things, but of course in the beginning, many concepts such as RESTful APIs, REST principles and hypermedia were new to us, and we had not designed and implemented an API before, so it was challenging to think about the API description (so that it indeed describes an API), what kind of database we should implement and what attributes we need and how those data models will map into different resources. So now that we know a lot more about these concepts and the whole process, it would be easier to start working with the project and we could do the designs even more carefully because we also have knowledge of how the design could be implemented.
 
 
 ## Comments about the project
@@ -213,8 +213,6 @@ Make sincere comments about the course. How this course could be improved? What 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Future work + Lessons learnt|Henna Kokkonen|1.5h| 
+||Tommi Järvenpää|| 
+
