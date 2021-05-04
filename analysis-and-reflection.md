@@ -76,25 +76,25 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: RESTful API:
+:pencil2: **RESTful API:**
 
--Tags: we would like to add the tag functionality to our API, because it would be a good way to rate reviews based on how others have found them (were they useful or not). However, in the design we had that 'Tag problem' (explained in DL 3 wiki page). Course assistant gave us two solutions, but we did not use them, as the first was the same we already mentioned on the DL 3 page. The second was to create a top level resource for tags and then filter it, but that did not feel sensible either, because user requires a listing of tag items in order to edit and delete them, but reviews only need the summary (two different resource representations...)
+- Tags: we would like to add the tag functionality to our API, because it would be a good way to rate reviews based on how others have found them (were they useful or not). However, in the design we had that 'Tag problem' (explained in DL 3 wiki page). Course assistant gave us two solutions, but we did not use them, as the first was the same we already mentioned on the DL 3 page. The second was to create a top level resource for tags and then filter it, but that did not feel sensible either, because user requires a listing of tag items in order to edit and delete them, but reviews only need the summary (two different resource representations...)
 
--Authorization: Some functionalities of the API should be only available for the registered API users, so authorization is definitely needed. Unfortunately, we had no time to implement it during this project.
+- Authorization: Some functionalities of the API should be only available for the registered API users, so authorization is definitely needed. Unfortunately, we had no time to implement it during this project.
 
--Limitation that a user can only review the same album once: on retrospect we would most likely remove this limitation, because it would require for certain types of clients that their users should be given a way to create a user into our API, as is the case with our review site client. That is, if the client provides its users a possibility to post reviews to albums and stores the reviews to our API, each user needs their own account into our API.
+- Limitation that a user can only review the same album once: on retrospect we would most likely remove this limitation, because it would require for certain types of clients that their users should be given a way to create a user into our API, as is the case with our review site client. That is, if the client provides its users a possibility to post reviews to albums and stores the reviews to our API, each user needs their own account into our API.
 
--Limiting returned items from collections: Currently, only the review collection can be GET while limiting the number of returned items in some way (nlatest, timeframe). Similar functionality should be at least added to album, reviews by album and reviews by user collections, already preparing for the (hypothetical) situation, where the number of albums and reviews in the API would be enormous. (This should include 'revmusic:next' and 'revmusic:previous' hypermedia controls as well.)
+- Limiting returned items from collections: Currently, only the review collection can be GET while limiting the number of returned items in some way (nlatest, timeframe). Similar functionality should be at least added to album, reviews by album and reviews by user collections, already preparing for the (hypothetical) situation, where the number of albums and reviews in the API would be enormous. (This should include 'revmusic:next' and 'revmusic:previous' hypermedia controls as well.)
 
--Searching from album collection based on artist, genre or album title: Currently we have implemented a search functionality only for review collection, i.e., results can be filtered using searchwords. Similar search functionality with query parameters for album collection would be very useful.
+- Searching from album collection based on artist, genre or album title: Currently we have implemented a search functionality only for review collection, i.e., results can be filtered using searchwords. Similar search functionality with query parameters for album collection would be very useful.
 
-Client application (music review site):
+**Client application (music review site):**
 
--Adding users: we did not implement any way for the site's users to create a user into our API, which is needed for adding reviews to albums. Currently, two premade users can be used to add reviews to albums, 'admin' and 'ytc fan', but of course, there is that limitation of one review per user for the same album...
+- Adding users: we did not implement any way for the site's users to create a user into our API, which is needed for adding reviews to albums. Currently, two premade users can be used to add reviews to albums, 'admin' and 'ytc fan', but of course, there is that limitation of one review per user for the same album...
 
--Showing more results for albums and reviews: Currently, the section showing albums and reviews can only show 6 and 5 results respectively. We should implement a way to see more, e.g., by utilizing scroll box or next/previous functionality.
+- Showing more results for albums and reviews: Currently, the section showing albums and reviews can only show 6 and 5 results respectively. We should implement a way to see more, e.g., by utilizing scroll box or next/previous functionality.
 
--More flexible search for albums: Currently searching albums from revmusic API requires exact match of album title, artist or genre. Should allow partial matches as well.
+- More flexible search for albums: Currently searching albums from revmusic API requires exact match of album title, artist or genre. Should allow partial matches as well.
 
 ## Lessons learnt
 
@@ -169,9 +169,9 @@ Comment where you encountered the main difficulties while doing your project wor
 
 
 
-:pencil2: *Write here your text*
+:pencil2: Our two main difficulties with the project were deciding the project topic and designing the API's resources, their connections, and the URI tree. When trying to come up with the project topic, we went through many ideas and none of them seemed good, e.g., due to us thinking that they wouldn't fulfill the minimum number of resources requirement. Creating the API design was also a very iterative process of thinking of a design and later scrapping it for a new one. Eventually we just had to stick with the current idea in order to not run out of time. Both of these difficulties can be attributed to our lack of experience designing APIs. Even now after completing the project, coming up with a new topic is difficult, but creating the design is surely easier than before. Additionally, writing the API documentation to Apiary was a very annoying process, especially since it was so time consuming.
 
-
+The easiest part of the project was the actual programming of the API and the client. Both members of the team already had experience programming with Python and JavaScript. Also the example project provided by the course served as a good example on how to implement our design.
 
 ## Comments about the course
 
