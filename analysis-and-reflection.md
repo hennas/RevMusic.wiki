@@ -207,12 +207,16 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2: **What to change:**
+- In our opinion, ready course project ideas should be provided. This helps those that have a difficult time coming up with their own idea.
+- The project's wiki template has some conflicting parts that should be updated, e.g., in _DL5. RESTful API client: Chapter Summary_, it is first stated that tests must be implemented, but later in the same text its said that implementing tests is not mandatory. Fixing those would make the tasks more understandable.
 
+**What to keep the same:**
+- The Lovelace exercises are good as is. No need to change them.
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Future work + Lessons learnt|Henna Kokkonen|1.5h| 
-||Tommi Järvenpää|| 
+|Comments about the course|Tommi Järvenpää|1h| 
 
