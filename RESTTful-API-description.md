@@ -243,21 +243,11 @@ You can get a maximum of <strong>2.5 points</strong> in this secton:
 
 :pencil2: The [Trustpilot Product Review API](https://developers.trustpilot.com/product-reviews-api) is an example of a similar API. It allows its users to get product reviews, comments and conversations, as well as to create comments and conversations in response to reviews. Reviews can be requested from the API based on, e.g. stock-keeping unit (sku), locale, product URL, and number of stars. Most of the API calls require that a business unit ID is provided in the API call's URL, since it links reviews to, and identifies the company/user using the API. Comment related API calls require the comment ID in the URL. Responses returned by the API use the JSON format.
 
-CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Some of the API call responses also include hypermedia. An example of this is "Get product review summary", also shown in the table below. Its response contains the following:
-```json
-"links": [
-    {
-      "href": "<Url for the resource>",
-      "method": "<Http method for the resource>",
-      "rel": "<Description of the relation>"
-    }
-  ]
-```
-Thus, we classify the Trustpilot API as REST which utilizes hypermedia in some parts.
+CRUD is used to perform very basic operations for data repositories, but the Trustpilot Review API, on the other hand, operates on URI identified resource representations which can be quite complex. Thus, we classify the Trustpilot API as REST.
 
-While we can't say for certain who uses the TrustPilot API, we can guess that it is used by companies that have reviews on TrustPilot. For example, [Gigantti](https://fi.trustpilot.com/review/www.gigantti.fi) has reviews there.
+An example client for the Trustpilot API is [python-trustpilot](https://github.com/trustpilot/python-trustpilot). It is an HTTP client, created with Python, used to send GET, POST, DELETE, and PUT request to the Trustpilot API. This can be done through the command line interface which comes bundled with the installation of the client. 
 
-An example client using the API would be, e.g., a store. The client uses the API to obtain reviews for their products to see what people think of them. The store can then engage with their customers by commenting on the reviews through the API.
+An imaginary example client using the API would be, e.g., a store. The client uses the API to obtain reviews for their products to see what people think of them. The store can then engage with their customers by commenting on the reviews through the API.
 
 ### Small overview of Trustpilot Review API calls
 |**Method**|**Short URI**|**Parameters**|**Description**|
@@ -271,9 +261,9 @@ Another example of a similar API is the [Goodreads](https://www.goodreads.com/ap
 
 The Goodreads API responds with the JSON format and uses the basic uniform interface. Thus, we classify it as pure REST.
 
-A real-world example of a site using the Goodreads API is the Staff Reviews section of [Marathon County's Public Library.](https://www.mcpl.us/catalogs/books/staff-reviews/adults)
+An example client for the Goodreads API is [goodreads_api_client](https://github.com/mdzhang/goodreads-api-client-python). It is used by importing it in a Python file. It then provides users with functions they can call to perform the actual API calls. It can be used, e.g. to show the information of a given book.
 
-A simple example of a client using the Goodreads API is an online bookstore. Reviews can be added to books being sold by querying the API with the book's ISBN. The response can then be used to visualize the reviews on the book's page. In addition, when a user visits a book's page, the user's friend list can be obtained through the API, and using the response's data, the user can be shown a list of his/her friends who also own the same book. 
+A simple imaginary example of a client using the Goodreads API is an online bookstore. Reviews can be added to books being sold by querying the API with the book's ISBN. The response can then be used to visualize the reviews on the book's page. In addition, when a user visits a book's page, the user's friend list can be obtained through the API, and using the response's data, the user can be shown a list of his/her friends who also own the same book. 
 
 ### Small overview of Goodreads API calls
 |**Method**|**Short URI**|**Parameters**|**Description**|
